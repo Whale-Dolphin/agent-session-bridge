@@ -1,0 +1,22 @@
+{
+  "name": "message_session",
+  "description": "Send a message to another AgentBridge session on this machine (`to`: its id, or its exact title from list_sessions). It goes through AgentBridge, so it reaches that session even while it restarts; one asleep is woken for it, one the user ended waits until it is resumed. Its agent sees the message as coming from this session, not from the user, and can answer with message_session. A session in another project gets it once the user allows it (asked in this session; you are told). Only sessions on this machine.",
+  "parameters": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "text": {
+        "description": "The message",
+        "type": "string"
+      },
+      "to": {
+        "description": "The id of the session, or its title (list_sessions shows both)",
+        "type": "string"
+      }
+    },
+    "required": [
+      "to",
+      "text"
+    ],
+    "type": "object"
+  }
+}

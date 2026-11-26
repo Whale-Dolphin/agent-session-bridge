@@ -1,0 +1,18 @@
+{
+  "name": "list_sessions",
+  "description": "List the other AgentBridge sessions of this session's project on this machine: id, title, agent, state, folder. Those running and those that ended in the last week, newest first; `all: true` for every one. The other projects are named at the end: `project` lists one of them, which the user is asked to allow the first time. Use it to find the session to message with message_session.",
+  "parameters": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "all": {
+        "description": "Also the sessions that ended more than a week ago",
+        "type": "boolean"
+      },
+      "project": {
+        "description": "Another project's sessions, by its name as listed under Other projects",
+        "type": "string"
+      }
+    },
+    "type": "object"
+  }
+}

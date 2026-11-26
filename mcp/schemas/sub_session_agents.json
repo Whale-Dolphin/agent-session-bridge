@@ -1,0 +1,9 @@
+{
+  "name": "sub_session_agents",
+  "description": "The agents installed on this machine that start_sub_session can open, each with the permission modes, models and thinking levels it offers.",
+  "parameters": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {},
+    "type": "object"
+  }
+}

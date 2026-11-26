@@ -1,0 +1,38 @@
+{
+  "name": "start_sub_session",
+  "description": "Open a sub-session: another agent on this machine (Claude Code, Codex, Antigravity…: sub_session_agents lists them, with their modes and models), in this session's project and folder, working on `task`. Use it as you would a subagent of your own, for work another agent does better or alongside you; the user is not asked. It runs in this session's permission mode or a stricter one, shows under this session, and ends when this session ends. Each time its turn ends you get its last reply as a message from it (not from the user); message it with message_session to go on. A sub-session cannot open sub-sessions of its own, and at most 4 run at once.",
+  "parameters": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "properties": {
+      "effort": {
+        "description": "A thinking level it offers (sub_session_agents)",
+        "type": "string"
+      },
+      "harness": {
+        "description": "The agent, by its id as sub_session_agents lists it (claude, codex, antigravity…)",
+        "type": "string"
+      },
+      "mode": {
+        "description": "A permission mode id it offers (sub_session_agents); its default (capped to this session) otherwise",
+        "type": "string"
+      },
+      "model": {
+        "description": "A model it offers (sub_session_agents); its default otherwise",
+        "type": "string"
+      },
+      "task": {
+        "description": "What it should do: its first message, complete on its own (it does not see this conversation)",
+        "type": "string"
+      },
+      "title": {
+        "description": "A short title for it; one is made from this session's otherwise",
+        "type": "string"
+      }
+    },
+    "required": [
+      "harness",
+      "task"
+    ],
+    "type": "object"
+  }
+}
